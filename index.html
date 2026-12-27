@@ -129,6 +129,7 @@
     .board-stage[data-frame="lavender"] .board { background-color: #c9b8dd; }
     .board-stage[data-frame="mint"] .board { background-color: #bdd5bf; }
     .board-stage[data-frame="rose"] .board { background-color: #e8b3ab; }
+    .photo-grid[hidden], .single-view[hidden], .single-view-empty[hidden] { display: none; }
     .photo-grid { position: relative; z-index: 1; min-height: 200px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-content: center; gap: 13px; }
     .photo-card { position: relative; min-width: 0; padding: 7px 7px 23px; border: 0; background: #fffdf8; box-shadow: 0 4px 10px #52453a3a; transform: rotate(var(--photo-rotation, 0deg)) translateZ(8px); transition: transform .22s, box-shadow .22s; }
     .photo-card:hover { z-index: 2; box-shadow: 0 10px 20px #52453a50; transform: rotate(0) translateY(-5px) translateZ(15px) scale(1.04); }
@@ -139,6 +140,22 @@
     .empty-board { grid-column: 1 / -1; padding: 42px 12px; color: #796e72; text-align: center; }
     .empty-board b { display: block; margin-bottom: 8px; font-size: 17px; }
     .empty-board span { font-size: 11px; line-height: 1.8; }
+    .view-switch { display: flex; align-items: center; gap: 6px; }
+    .view-switch .frame-label { margin-right: 3px; }
+    .view-mode[aria-pressed="true"] { border-color: #e39b83; background: #fff0e8; color: #a45f4d; }
+    .single-view { position: relative; z-index: 1; grid-column: 1 / -1; display: grid; grid-template-columns: 35px minmax(0, 1fr) 35px; align-items: center; gap: 12px; min-height: 220px; }
+    .single-photo-frame { width: min(100%, 440px); justify-self: center; margin: 0; padding: 11px 11px 27px; background: #fffdf8; box-shadow: 0 8px 18px #52453a3a; transform: rotate(-1deg) translateZ(10px); }
+    .single-photo-frame img { display: block; width: 100%; height: clamp(150px, 24vw, 260px); border-radius: 2px; background: #f5e5d8; object-fit: contain; }
+    .single-photo-frame figcaption { overflow: hidden; margin-top: 8px; color: #695e60; font-size: 10px; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+    .single-nav { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid #e8d8ca; border-radius: 50%; background: #fffaf3; color: #976c5c; font-size: 16px; }
+    .single-nav:disabled { opacity: .35; }
+    .single-thumbnails { grid-column: 1 / -1; display: flex; justify-content: center; gap: 7px; overflow-x: auto; padding: 3px 4px 5px; }
+    .single-thumb { flex: 0 0 48px; width: 48px; height: 42px; padding: 3px; border: 1px solid transparent; border-radius: 8px; background: #fff; opacity: .72; }
+    .single-thumb[aria-pressed="true"] { border-color: #d78c71; opacity: 1; box-shadow: 0 0 0 2px #f4caba66; }
+    .single-thumb img { display: block; width: 100%; height: 100%; border-radius: 5px; object-fit: cover; }
+    .single-view-empty { grid-column: 1 / -1; padding: 48px 12px; color: #796e72; text-align: center; }
+    .single-view-empty b { display: block; margin-bottom: 8px; font-size: 17px; }
+    .single-view-empty span { font-size: 11px; line-height: 1.8; }
     .board-stickers { position: absolute; z-index: 3; inset: -18px; pointer-events: none; }
     .board-sticker { position: absolute; filter: drop-shadow(0 2px 2px #59483940); font-size: 27px; animation: sticker-in .28s ease both; }
     @keyframes sticker-in { from { opacity: 0; transform: scale(.3) rotate(-35deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
@@ -177,6 +194,8 @@
       .memory-toolbar { align-items: flex-start; flex-direction: column; }.memory-tools { align-items: flex-start; flex-direction: column; }
       .board-stage { min-height: 300px; padding: 23px 10px; }.board { width: 100%; min-height: 240px; padding: 17px; border-width: 10px; }
       .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }.photo-card { padding: 5px 5px 19px; }.photo-delete { opacity: 1; }
+      .single-view { grid-template-columns: 29px minmax(0, 1fr) 29px; gap: 7px; min-height: 210px; }.single-nav { width: 29px; height: 29px; }
+      .single-photo-frame { padding: 7px 7px 22px; }.single-photo-frame img { height: 190px; }
       .memory-footer { flex-wrap: wrap; }.upload-status { width: 100%; order: 2; text-align: left; }
       .feature-grid { grid-template-columns: 1fr 1fr; gap: 11px; }.feature-card { min-height: 0; padding: 17px; }
       footer { width: calc(100% - 38px); flex-direction: column; gap: 11px; text-align: center; }
@@ -185,6 +204,7 @@
       .top-note { font-size: 9px; }.hero h1 { font-size: 43px; }.hero-scene { height: 315px; }
       .hero-board { width: min(310px, 86vw); height: 220px; padding: 15px; gap: 8px; }.mini-memory { border-width: 5px; border-bottom-width: 14px; font-size: 34px; }
       .board { min-height: 205px; padding: 12px; }.photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.photo-card img { aspect-ratio: 1.15; }
+      .view-switch { flex-wrap: wrap; }.single-photo-frame img { height: 160px; }
       .toolbar-actions { gap: 6px; }.tool-btn { padding: 8px 10px; font-size: 9px; }.feature-grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -262,6 +282,11 @@
             </div>
           </div>
           <div class="memory-tools">
+            <div class="view-switch" role="group" aria-label="选择展板展示模式">
+              <span class="frame-label">展示方式</span>
+              <button class="filter-btn view-mode" type="button" data-view-mode="collage" aria-pressed="true">🧷 照片拼贴</button>
+              <button class="filter-btn view-mode" type="button" data-view-mode="single" aria-pressed="false">🖼️ 单张相框</button>
+            </div>
             <div class="filter-list" aria-label="照片分类筛选">
               <button class="filter-btn active" type="button" data-filter="all">全部回忆</button>
               <button class="filter-btn" type="button" data-filter="family">家人</button>
@@ -281,6 +306,16 @@
               <div class="photo-grid" id="photo-grid" aria-live="polite">
                 <div class="empty-board"><b>这里还空着呢～</b><span>放几张喜欢的照片进来，<br>让回忆板慢慢热闹起来吧。</span></div>
               </div>
+              <div class="single-view" id="single-view" hidden>
+                <button class="single-nav" id="single-previous" type="button" aria-label="上一张照片">‹</button>
+                <figure class="single-photo-frame">
+                  <img id="single-photo" alt="">
+                  <figcaption id="single-caption"></figcaption>
+                </figure>
+                <button class="single-nav" id="single-next" type="button" aria-label="下一张照片">›</button>
+                <div class="single-thumbnails" id="single-thumbnails" aria-label="选择要展示的照片"></div>
+              </div>
+              <div class="single-view-empty" id="single-view-empty" hidden><b>相框还空着呢～</b><span>上传一张照片，<br>把它放进专属相框里吧。</span></div>
               <div class="board-stickers" id="board-stickers" aria-hidden="true"></div>
             </div>
           </div>
@@ -343,6 +378,11 @@
     const DB_NAME = "shiguangdao-memory-wall";
     const STORE_NAME = "photos";
     const photoGrid = document.querySelector("#photo-grid");
+    const singleView = document.querySelector("#single-view");
+    const singleViewEmpty = document.querySelector("#single-view-empty");
+    const singlePhoto = document.querySelector("#single-photo");
+    const singleCaption = document.querySelector("#single-caption");
+    const singleThumbnails = document.querySelector("#single-thumbnails");
     const photoInput = document.querySelector("#photo-input");
     const uploadStatus = document.querySelector("#upload-status");
     const photoCount = document.querySelector("#photo-count");
@@ -353,13 +393,15 @@
     let db;
     let photos = [];
     let activeFilter = "all";
+    let viewMode = "collage";
+    let selectedPhotoId = null;
     let boardX = 5;
     let boardY = -7;
     let boardZ = 0;
     let dragging = false;
     let dragX = 0;
     let dragY = 0;
-    let activeObjectUrls = [];
+    const photoObjectUrls = new Map();
     const stickers = ["🌼", "⭐", "♡", "🎀", "🍓", "☁️", "🐚", "🌷", "✨"];
 
     function openDatabase() {
@@ -396,16 +438,36 @@
       clearTimeout(showToast.timer);
       showToast.timer = setTimeout(() => toast.classList.remove("show"), 2800);
     }
-    function releaseObjectUrls() {
-      activeObjectUrls.forEach((url) => URL.revokeObjectURL(url));
-      activeObjectUrls = [];
+    function releaseRemovedPhotoUrls() {
+      const savedIds = new Set(photos.map((photo) => photo.id));
+      photoObjectUrls.forEach((url, photoId) => {
+        if (savedIds.has(photoId)) return;
+        URL.revokeObjectURL(url);
+        photoObjectUrls.delete(photoId);
+      });
+    }
+    function createPhotoUrl(photo) {
+      if (photoObjectUrls.has(photo.id)) return photoObjectUrls.get(photo.id);
+      const url = URL.createObjectURL(photo.blob);
+      photoObjectUrls.set(photo.id, url);
+      return url;
+    }
+    function getVisiblePhotos() {
+      return activeFilter === "all" ? photos : photos.filter((photo) => photo.category === activeFilter);
     }
     function renderPhotos() {
-      releaseObjectUrls();
       photoCount.textContent = `${photos.length} 张小回忆`;
-      const visiblePhotos = activeFilter === "all" ? photos : photos.filter((photo) => photo.category === activeFilter);
+      const visiblePhotos = getVisiblePhotos();
+      photoGrid.hidden = viewMode === "single";
+      singleView.hidden = viewMode !== "single";
+      singleViewEmpty.hidden = viewMode !== "single" || visiblePhotos.length > 0;
       photoGrid.replaceChildren();
+      singleThumbnails.replaceChildren();
       if (!visiblePhotos.length) {
+        singlePhoto.removeAttribute("src");
+        singleCaption.textContent = "";
+        document.querySelector("#single-previous").disabled = true;
+        document.querySelector("#single-next").disabled = true;
         const empty = document.createElement("div");
         empty.className = "empty-board";
         const title = document.createElement("b");
@@ -416,15 +478,37 @@
         photoGrid.append(empty);
         return;
       }
+      let selectedIndex = visiblePhotos.findIndex((photo) => photo.id === selectedPhotoId);
+      if (selectedIndex < 0) {
+        selectedIndex = 0;
+        selectedPhotoId = visiblePhotos[0].id;
+      }
+      const selectedPhoto = visiblePhotos[selectedIndex];
+      singlePhoto.src = createPhotoUrl(selectedPhoto);
+      singlePhoto.alt = selectedPhoto.name;
+      singleCaption.textContent = `${selectedPhoto.name} · ${selectedIndex + 1} / ${visiblePhotos.length}`;
+      document.querySelector("#single-previous").disabled = visiblePhotos.length < 2;
+      document.querySelector("#single-next").disabled = visiblePhotos.length < 2;
+      visiblePhotos.forEach((photo, index) => {
+        const thumbnail = document.createElement("button");
+        thumbnail.className = "single-thumb";
+        thumbnail.type = "button";
+        thumbnail.setAttribute("aria-label", `显示照片：${photo.name}`);
+        thumbnail.setAttribute("aria-pressed", String(photo.id === selectedPhotoId));
+        const image = document.createElement("img");
+        image.src = createPhotoUrl(photo);
+        image.alt = "";
+        thumbnail.append(image);
+        thumbnail.addEventListener("click", () => selectSinglePhoto(photo.id));
+        singleThumbnails.append(thumbnail);
+      });
       visiblePhotos.forEach((photo, index) => {
         const figure = document.createElement("figure");
         figure.className = "photo-card";
         figure.style.setProperty("--photo-rotation", `${((index * 7) % 9) - 4}deg`);
         figure.dataset.photoId = photo.id;
         const image = document.createElement("img");
-        const imageUrl = URL.createObjectURL(photo.blob);
-        activeObjectUrls.push(imageUrl);
-        image.src = imageUrl;
+        image.src = createPhotoUrl(photo);
         image.alt = photo.name;
         image.loading = "lazy";
         const caption = document.createElement("figcaption");
@@ -443,8 +527,18 @@
         photoGrid.append(figure);
       });
     }
+    function selectSinglePhoto(photoId) {
+      selectedPhotoId = photoId;
+      try {
+        localStorage.setItem("shiguangdao-selected-photo", photoId);
+      } catch (error) {
+        uploadStatus.textContent = "照片已经切换；这个浏览器暂时无法记住选择。";
+      }
+      renderPhotos();
+    }
     async function refreshPhotos() {
       photos = await getAllPhotos();
+      releaseRemovedPhotoUrls();
       renderPhotos();
     }
     async function addPhotos(files) {
@@ -508,6 +602,33 @@
         document.querySelectorAll(".filter-btn[data-filter]").forEach((item) => item.classList.toggle("active", item === button));
         renderPhotos();
       });
+    });
+    document.querySelectorAll("[data-view-mode]").forEach((button) => {
+      button.addEventListener("click", () => {
+        viewMode = button.dataset.viewMode;
+        document.querySelectorAll("[data-view-mode]").forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        try {
+          localStorage.setItem("shiguangdao-view-mode", viewMode);
+        } catch (error) {
+          uploadStatus.textContent = "展示方式已经切换；这个浏览器暂时无法记住设置。";
+        }
+        renderPhotos();
+      });
+    });
+    function moveSelectedPhoto(step) {
+      const visiblePhotos = getVisiblePhotos();
+      if (visiblePhotos.length < 2) return;
+      const currentIndex = visiblePhotos.findIndex((photo) => photo.id === selectedPhotoId);
+      const nextIndex = (Math.max(0, currentIndex) + step + visiblePhotos.length) % visiblePhotos.length;
+      selectSinglePhoto(visiblePhotos[nextIndex].id);
+    }
+    document.querySelector("#single-previous").addEventListener("click", () => moveSelectedPhoto(-1));
+    document.querySelector("#single-next").addEventListener("click", () => moveSelectedPhoto(1));
+    singlePhoto.addEventListener("click", () => {
+      const photo = photos.find((item) => item.id === selectedPhotoId);
+      if (photo) openLightbox(photo.blob, photo.name);
     });
     document.querySelectorAll("[data-frame-choice]").forEach((button) => {
       button.addEventListener("click", () => {
@@ -640,14 +761,22 @@
       try {
         db = await openDatabase();
         let savedFrame = null;
+        let savedViewMode = "collage";
         let savedStickers = [];
         try {
           savedFrame = localStorage.getItem("shiguangdao-frame");
+          const storedViewMode = localStorage.getItem("shiguangdao-view-mode");
+          if (storedViewMode === "collage" || storedViewMode === "single") savedViewMode = storedViewMode;
+          selectedPhotoId = localStorage.getItem("shiguangdao-selected-photo");
           const parsedStickers = JSON.parse(localStorage.getItem("shiguangdao-stickers") || "[]");
           if (Array.isArray(parsedStickers)) savedStickers = parsedStickers.slice(-14);
         } catch (error) {
           uploadStatus.textContent = "照片储存正常；浏览器暂时无法读取已保存的装饰设置。";
         }
+        viewMode = savedViewMode;
+        document.querySelectorAll("[data-view-mode]").forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.viewMode === viewMode));
+        });
         if (["wood", "lavender", "mint", "rose"].includes(savedFrame)) {
           boardStage.dataset.frame = savedFrame;
           document.querySelectorAll("[data-frame-choice]").forEach((button) => {
